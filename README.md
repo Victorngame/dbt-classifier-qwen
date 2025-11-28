@@ -1,21 +1,42 @@
-# Clasificador de Imágenes DBT con Qwen2.5-VL (Ollama + Python)
+# Clasificación de Tomosíntesis Digital de Mama (DBT) con Qwen2-VL
 
-Este proyecto implementa un clasificador automático de imágenes de tomosíntesis digital de mama (DBT), utilizando el modelo multimodal **Qwen2.5-VL (3B)** ejecutado de manera local mediante **Ollama**.
+Este repositorio contiene el código utilizado para un proyecto de tesis cuyo objetivo
+es **clasificar mamografías en tomosíntesis digital de mama (DBT)** en cuatro categorías:
 
-El sistema analiza imágenes **PNG** y produce:
+- `normal`
+- `benigna`
+- `accionable` (sospechosa)
+- `cancerosa`
 
-- La clase predicha (`normal`, `benigna`, `accionable`, `cancerosa`)
-- Una explicación breve generada por el modelo
-- Un archivo CSV con todas las predicciones
-
-Este repositorio está organizado de manera que pueda replicarse fácilmente en **Windows** sin necesidad de GPU.
+El enfoque principal es **zero-shot** usando el modelo generativo
+[Qwen2-VL](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct) como clasificador
+multimodal (imagen + texto), y la obtención de métricas clásicas de evaluación
+(accuracy, sensibilidad, especificidad, F1, matriz de confusión).
 
 ---
-#  Estructura del Repositorio
-dbt-classifier-qwen/
-│
-├── src/
-│ └── classify_dbt_qwen25vl.py # Script principal
-│
-├── README.md
-└── requirements.txt
+
+## Descripción general
+
+1. Se parte del dataset **Breast-Cancer-Screening-DBT** disponible en TCIA.
+2. Las imágenes originales en formato **DICOM** se convierten a **PNG** (un archivo por vista).
+3. El modelo Qwen2-VL-2B-Instruct recibe cada imagen y un prompt clínico en español.
+4. El modelo genera:
+   - una **categoría** (normal, benigna, accionable, cancerosa)
+   - una **explicación clínica breve**
+5. Las predicciones se guardan en un CSV.
+6. El CSV se cruza con el archivo de etiquetas **BCS-DBT-labels-train-v2.csv**
+   para calcular:
+   - matriz de confusión,
+   - accuracy,
+   - sensibilidad,
+   - especificidad,
+   - F1-score por clase.
+
+---
+
+## Estructura del repositorio
+.
+├── notebooks/
+│   └── ClasificadorDBT.ipynb        # Notebook principal (ejecución en Google Colab)
+│   └── requirements.txt                 # Lista de dependencias
+└── README.md                        # Este archivo
